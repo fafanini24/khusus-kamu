@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hai Cantik! 💖 Selamat Pagi</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Internal CSS: halaman-spesifik -->
+  <style>
+    /* Confetti bar di atas halaman */
+    .confetti-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(
+        90deg,
+        #FF4D7D, #FF85A1, #FFB3C6,
+        #C77DFF, #85C1FF, #FFB3C6,
+        #FF4D7D
+      );
+      background-size: 200% 100%;
+      animation: barSlide 3s linear infinite;
+      z-index: 9999;
+    }
+    @keyframes barSlide {
+      0%   { background-position: 0%   50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* Sticker pojok ── INLINE akan ditambah */
+    .sticker-tl {
+      position: fixed;
+      top: 1rem; left: 1rem;
+      font-size: 2.2rem;
+      animation: stickerFloat 3s ease-in-out infinite;
+      z-index: 100;
+      pointer-events: none;
+    }
+    .sticker-tr {
+      position: fixed;
+      top: 1rem; right: 1rem;
+      font-size: 2.2rem;
+      animation: stickerFloat 3s 1s ease-in-out infinite;
+      z-index: 100;
+      pointer-events: none;
+    }
+    @keyframes stickerFloat {
+      0%,100% { transform: translateY(0) rotate(-5deg); }
+      50%      { transform: translateY(-10px) rotate(5deg); }
+    }
+
+    /* Counter cinta */
+    #cintaCounter {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #C77DFF;
+      min-height: 1.2rem;
+      margin-top: 0.5rem;
+      transition: all 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Confetti bar -->
+<div class="confetti-bar"></div>
+
+<!-- Sticker pojok -->
+<div class="sticker-tl">🌸</div>
+<div class="sticker-tr">💫</div>
+
+<!-- Canvas partikel hati background -->
+<canvas id="particleCanvas"></canvas>
+
+<!-- ═══════════ KONTEN UTAMA ═══════════ -->
+<div class="page-wrap">
+
+  <!-- Jam real-time -->
+  <div class="clock-badge" id="jamDisplay">⏰ --:--:--</div>
+
+  <!-- Main Card -->
+  <div class="main-card">
+    <div class="card-inner">
+
+      <!-- Mascot -->
+      <div class="mascot-wrap">
+        <!-- Inline style: ukuran cursor saat hover -->
+        <div class="mascot" onclick="klikMascot()" style="cursor: pointer; user-select: none;" title="Klik aku!">🐻</div>
+        <div class="mascot-bubble">💬 Klik aku yuk!</div>
+      </div>
+
+      <!-- Greeting (diisi JS berdasarkan waktu) -->
+      <h1 class="greeting-title" id="greetingTitle">
+        Hai, Selamat Pagi yaa<br>Cantik! 🌅
+      </h1>
+      <p class="greeting-sub" id="greetingSub">Hari yang cerah menunggumu!</p>
+
+      <!-- Hearts Row -->
+      <div class="hearts-row">
+        <span class="heart-item">💕</span>
+        <span class="heart-item">💗</span>
+        <span class="heart-item">💖</span>
+        <span class="heart-item">💗</span>
+        <span class="heart-item">💕</span>
+      </div>
+
+      <!-- Love Meter -->
+      <div class="meter-wrap">
+        <div class="meter-label">❤️ Sayang-o-meter</div>
+        <div class="meter-bar">
+          <!-- Inline style: width awal 0, diisi animasi CSS -->
+          <div class="meter-fill" id="meterFill" style="width: 0%;"></div>
+        </div>
+        <div class="meter-pct">96% dan terus bertambah... 💘</div>
+      </div>
+
+      <!-- Message Box -->
+      <div class="msg-box" id="msgBox">
+        ✨ Klik tombol di bawah untuk kirim semangat pagi!
+      </div>
+
+      <!-- Tombol Aksi -->
+      <div class="btn-group">
+        <button
+          class="btn btn-primary"
+          onclick="kirimCinta()"
+          <!-- Inline style: shadow spesial -->
+          style="box-shadow: 0 4px 20px rgba(255,77,125,0.4);">
+          💌 Kirim Cinta
+        </button>
+        <button
+          class="btn btn-secondary"
+          onclick="resetCinta()">
+          🔄 Reset
+        </button>
+      </div>
+
+      <!-- Counter total cinta terkirim -->
+      <div id="cintaCounter"></div>
+
+      <!-- Sparkle Row -->
+      <div class="sparkle-row">
+        <span class="sparkle-item">🌟</span>
+        <span class="sparkle-item">🌸</span>
+        <span class="sparkle-item">🌟</span>
+      </div>
+
+    </div><!-- /card-inner -->
+  </div><!-- /main-card -->
+
+  <!-- Footer note -->
+  <p class="footer-note">dibuat dengan 💖 khusus untukmu</p>
+
+</div><!-- /page-wrap -->
+
+<!-- External JS -->
+<script src="js/script.js"></script>
+
+</body>
+</html>
